@@ -1,59 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>Weather Ranch Streaming - Radio</title>
+        <title>IcePlayer2</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <meta http-equiv='content-language' content="en">
-        <meta name="description" content="Explore live streams from Weather Ranch and our partners, including weather updates, music, and entertainment. Watch now!">
-        <meta property="og:title" content="Weather Ranch Streaming" />
-        <meta property="og:description" content="Explore live streams from Weather Ranch and our partners, including weather updates, music, and entertainment. Watch now!" />
-        <meta property="og:image" content="https://streaming.weatherranch.com/logo.png" />
+        <meta name="description" content="Play icecast streams in style.">
         <meta property="og:url" content="https://streaming.weatherranch.com" />
         <meta property="og:type" content="website" />
         <link rel="favicon" href="/favicon.ico">
-        <link rel="manifest" href="/manifest/radio.json"/>
+        <link rel="manifest" href="/manifest.json"/>
         <link rel="stylesheet" href="/css/root.css">
         <link rel="stylesheet" href="/css/buttons.css">
         <link rel="stylesheet" href="/css/radio.css">
-        <style>
-            .main {
-                text-align: center;
-            }
-
-            .spinner {
-                width: 100px;
-                height: 100px;
-                animation: spin 2s linear infinite, progres 4s linear infinite;
-            }
-
-            @keyframes progres {
-                from {
-                    stroke-dashoffset: 1200;
-                }
-                to {
-                    stroke-dashoffset: -1200;
-                }
-            }
-            @keyframes spin {
-                to {
-                transform: rotate(360deg);
-                }
-            }
-        </style>
         <script src="/js/radio.js"></script>
     </head>
     <body>
-        <h1 class="hidden">Weather Ranch Streaming Site</h1>
-        <header>
-            <nav class="nav-links">
-                <a href="/" class="nav-logo"><img class="headerlogo" alt="Weather Ranch Logo" src="/img/logo.svg"></a>
-                <a href="/home" class="header-link"><img class="nav-icon" alt="Home button" src="/assets/icons/home.svg"><button class="header-btn">Home</button></a>
-                <a href="/guide" class="header-link"><img class="nav-icon" alt="Guide Button" src="/assets/icons/guide.svg"><button class="header-btn">Guide</button></a>
-                <a href="/radio" class="header-link header-active"><img class="nav-icon" alt="Radio Button" src="/assets/icons/radio_active.svg"><button class="header-btn">Radio</button></a>
-                <a href="/about" class="header-link"><img class="nav-icon" alt="About page" src="/assets/icons/info.svg"><button class="header-btn">About</button></a>
-            </nav>
-        </header>
         <div class="main">
             <div id="spinner">
                 <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" class="spinner">

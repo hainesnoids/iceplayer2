@@ -25,9 +25,15 @@ async function getAlbumArt(query) {
         searchType = 'releases';
     }
     const musicBrainzData = await fetch(dataUrl)
-        .then((data) => {return data.json()});
-    if (musicBrainzData[searchType][0] === undefined) return '-1';
-    if (musicBrainzData[searchType][0].releases === undefined) return '-1';
+        .then((data) => {
+            if (!data.ok) {
+                return null
+            } else {
+                return data.json()
+            }});
+    if (musicBrainzData === null) {return null}
+    if (musicBrainzData[searchType][0] === undefined) return null;
+    if (musicBrainzData[searchType][0].releases === undefined) return null;
     async function fetchReleaseId() {
         for (let idx = 0; idx < musicBrainzData[searchType][0].releases.length; idx++) {
             const itm = musicBrainzData[searchType][0].releases[idx];
@@ -79,12 +85,12 @@ async function setInfo() {
     if (albumArtUrl !== albumArt.src) { // new album art
         await fetch(albumArtUrl); // preload album art before showing to user
     }
-    if (albumArtUrl === '-1' || !albumArtUrl) {
-        albumArt.src = `/stdata/${callsign}/icon.png`;
+    if (!albumArtUrl) {
+        albumArt.src = `/img/radio-generic.svg`;
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: station['title'],
-                artist: 'Weather Ranch Streaming',
+                title: station['title'].split(' - ')[1],
+                artist: station['title'].split(' - ')[0],
                 artwork:[
                     { src: `/stdata/${callsign}/icon.png`, sizes: "1024x1024", type: "image/png"}
                 ]
