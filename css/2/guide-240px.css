@@ -1,0 +1,138 @@
+.main {
+    width: 100%;
+    max-width: none;
+    margin: 0 200;
+}
+
+.guide-item {
+    width: 100%;
+    height: 64px;
+    display: flex;
+    margin-bottom: 3px;
+}
+.guide {
+    margin-top: 2em;
+    display: grid;
+}
+.guide-channel {
+    width: 215px;
+    min-width: 240px;
+    height: 100%;
+    text-align: right;
+    position: relative;
+    transition: .25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 15px;
+    padding-left: 10px;
+    background: linear-gradient(50deg, rgba(16,16,16,1) 0%, rgba(56,56,56,1) 100%);
+    margin-right: 4px;
+}
+.guide-channel h3, .guide-channel h4 {
+    margin: 0;
+    font-weight: normal;
+    max-width: calc(100% - 64px);
+    align-self: end;
+    text-wrap: nowrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
+.guide-channel h4 {
+    font-size: 10pt;
+    color: #c0c0c0;
+}
+.guide-channel img {
+    width: auto;
+    height: calc(100% - 16px);
+    aspect-ratio: 1;
+    display: flex;
+    position: absolute;
+}
+.guide-channel:hover {
+    content-visibility: visible;
+}
+.guide-label {
+    font-weight: 500;
+    margin: 0;
+    width: calc(100% - 180px);
+    text-align: center;
+    display: flex;
+    background: linear-gradient(180deg, rgba(60,60,60,1) 0%, rgba(34,34,34,1) 100%);
+}
+.guide-label h2 {
+    margin: 0;
+    margin-left: 12px;
+    display: flex;
+    justify-content: left;
+    align-self: center;
+    font-weight: normal;
+    font-size: 13pt;
+    color: #c0c0c0;
+}
+.guide-program {
+    font-weight: normal;
+    margin: 0 8px;
+    text-align: left;
+    position: absolute;
+    top: 100px;
+    text-decoration: underline;
+    text-decoration-color: #6CE8F7;
+    transition: .25s;
+    width: 100%;
+}
+.guide-number {
+    font-weight: normal;
+    margin: 0;
+    position: relative;
+    top: 0%;
+    transform: translate(0,-50%);
+    text-align: left;
+    padding: 0 4px;
+    filter:grayscale(0%);
+}
+
+.Offline {
+    filter:grayscale(100%);
+    cursor: not-allowed;
+}
+
+.link_offline {
+    cursor: not-allowed;
+}
+
+@media (min-width: 320px) and (max-width: 767px) {
+    .guide-item {
+        width: 100%;
+        aspect-ratio: 16 / 9; /* Overridden by guide.css:6 */
+        background-size: cover;
+    }
+}
+
+.spinner {
+    width: 100px;
+    height: 100px;
+    animation: spin 2s linear infinite, progres 4s linear infinite;
+}
+
+@keyframes progres {
+    from {
+        stroke-dashoffset: 1200;
+    }
+    to {
+        stroke-dashoffset: -1200;
+    }
+}
+@keyframes spin {
+    to {
+    transform: rotate(360deg);
+    }
+}
+.ch_Offline {
+    background: linear-gradient(0deg, rgba(31,31,31,1) 0%, rgba(10,10,10,1) 100%);;
+}
+
+.lb_Offline {
+    background: linear-gradient(0deg, rgba(41,41,41,1) 0%, rgba(20,20,20,1) 100%);;
+}

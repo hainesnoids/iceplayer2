@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <meta http-equiv='content-language' content="en">
+        <meta name="description" content="Explore live streams from Weather Ranch and our partners, including weather updates, music, and entertainment. Watch now!">
+        <title>Listen - Weather Ranch Streaming</title>
+        <meta property="og:url" content="https://streaming.weatherranch.com" />
+        <meta property="og:type" content="audio" />
+        <link rel="favicon" href="/favicon.ico">
+        <link rel="manifest" href="/manifest/radio.json"/>
+        <link rel="stylesheet" href="/css/root.css">
+        <link rel="stylesheet" href="/css/buttons.css">
+        <link rel="stylesheet" href="/css/radioplayer.css">
+        <script src="/js/radioplayer.js"></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <link rel="stylesheet" href="/css/libslider.css">
+        <script src="/js/libslider.js"></script>
+    </head>
+    <body>
+        <div class="main paused">
+            <div class="station-artwork-background">
+                <div class="station-artwork-background-items">
+                    <img class="fh fv"/>
+                    <img class="fv"/>
+                    <img class="fh fv"/>
+                    <img class="fh"/>
+                    <img class=""/>
+                    <img class="fh"/>
+                    <img class="fh fv"/>
+                    <img class="fv"/>
+                    <img class="fh fv"/>
+                </div>
+            </div>
+            <div class="player-bounds">
+                <div class="station-artwork-bounds">
+                    <img class="station-artwork" src="/img/radio-generic.svg">
+                </div>
+                <div class="hd-text">
+                    <h1>Loading</h1>
+                    <h2>Loading</h2>
+                </div>
+                <div class="controls">
+                    <div class="throbber-bounds">
+                        <div class="throbber"></div>
+                    </div>
+                    <button class="playpause" style="display: none"><span class="material-symbols-outlined">play</span></button>
+                </div>
+                <range class="volume-slider" width="200">
+                    <input type="range" id="volume" min="0" max="100" value="100"/>
+                    <runnabletrack>
+                        <rangetrack>
+                            <thumb></thumb>
+                        </rangetrack>
+                    </runnabletrack>
+                </range>
+            </div>
+            <aside style="display: none" class="station-info">
+                <h1 class="station-name">Loading</h1>
+                <hr>
+                <p class="monospace station-desc">Loading</p>
+                <div style="display: none" class="station-genre dashbox">
+                    <h3>Genre</h3>
+                    <hr>
+                    <span></span>
+                </div>
+                <div style="display: none" class="station-website dashbox">
+                    <h3>Website</h3>
+                    <hr>
+                    <a target="_blank"></a>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script>
+        window.addEventListener('load', () => {
+        document.addEventListener('click', () => {
+            for (const audio of document.querySelectorAll('[autoplay]')) {
+            audio.play()
+            }
+        }, { passive: true, once: true })
+        }, { passive: true })
+    </script>
+</body>
